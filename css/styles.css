@@ -1675,3 +1675,28 @@ textarea {
 .home .header-bar > .site-nav {
   margin-left: auto;
 }
+
+/* Home page only: KygerGallery gold seal and ArtTour International seal at the top left of the header */
+.header-seals {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: auto;
+  padding: 0.35rem 0;
+}
+
+.header-seal {
+  display: block;
+  width: auto;
+  height: 54px;
+}
+
+@media (min-width: 861px) {
+  .header-seals {
+    gap: 0.75rem;
+  }
+
+  .header-seal {
+    height: 64px;
+  }
+}
