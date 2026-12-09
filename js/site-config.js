@@ -20,7 +20,8 @@ window.KYGER = {
     sizes: [
       { id: "8x10", label: "8×10", amount: "50.00" },
       { id: "11x14", label: "11×14", amount: "68.00" },
-      { id: "16x20", label: "16×20", amount: "89.00" }
+      { id: "16x20", label: "16×20", amount: "89.00" },
+      { id: "16x20-canvas", label: "16×20 canvas", amount: "110.00", requires: "16x20" }
     ]
   }
 };

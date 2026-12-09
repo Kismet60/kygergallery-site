@@ -57,7 +57,7 @@
     var catalog = cfg.sizes || [];
     var allowed = photo.sizes || [];
     catalog.forEach(function (size) {
-      if (allowed.indexOf(size.id) !== -1) offered.push(size);
+      if (allowed.indexOf(size.requires || size.id) !== -1) offered.push(size);
     });
     if (!offered.length || !cfg.business) return "";
     var siteUrl = ((window.KYGER && window.KYGER.siteUrl) || "").replace(/\/$/, "");
