@@ -1,0 +1,4 @@
+# KygerGallery is a static site. There is no build step.
+# Netlify should publish this folder as-is.
+[build]
+  publish = "."

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Live site: https://kygergallery.com
+Sitemap: https://kygergallery.com/sitemap.xml

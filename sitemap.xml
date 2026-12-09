@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Live site: https://kygergallery.com -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://kygergallery.com/</loc></url>
+  <url><loc>https://kygergallery.com/gallery.html</loc></url>
+  <url><loc>https://kygergallery.com/clouds.html</loc></url>
+  <url><loc>https://kygergallery.com/landscapes.html</loc></url>
+  <url><loc>https://kygergallery.com/flowers.html</loc></url>
+  <url><loc>https://kygergallery.com/winter.html</loc></url>
+  <url><loc>https://kygergallery.com/about.html</loc></url>
+  <url><loc>https://kygergallery.com/packages.html</loc></url>
+  <!-- Reviews hidden until Alma has real client reviews. Restore: <url><loc>https://kygergallery.com/reviews.html</loc></url> -->
+  <url><loc>https://kygergallery.com/contact.html</loc></url>
+  <url><loc>https://kygergallery.com/thank-you.html</loc></url>
+  <url><loc>https://kygergallery.com/privacy.html</loc></url>
+  <url><loc>https://kygergallery.com/terms.html</loc></url>
+</urlset>

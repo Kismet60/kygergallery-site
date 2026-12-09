@@ -1,0 +1,26 @@
+/**
+ * KygerGallery settings.
+ */
+window.KYGER = {
+  /* Live site address, with https and no slash at the end. */
+  siteUrl: "https://kygergallery.com",
+
+  /* Inbox shown wherever prints are offered, and used if the contact form cannot be sent. */
+  contactEmail: "alma@kygergallery.com",
+
+  /* Alma's phone. A 10-digit number is shown as (435) 354-3184 and linked as tel:+1...
+     Leave YOUR_PHONE here and the phone line stays hidden. */
+  contactPhone: "435-354-3184",
+
+  /* PayPal Standard Buy Now. Change business here only — every buy form reads this. */
+  paypal: {
+    business: "alma@kygergallery.com",
+    currency: "USD",
+    shipping: "8.45",
+    sizes: [
+      { id: "8x10", label: "8×10", amount: "50.00" },
+      { id: "11x14", label: "11×14", amount: "68.00" },
+      { id: "16x20", label: "16×20", amount: "89.00" }
+    ]
+  }
+};
