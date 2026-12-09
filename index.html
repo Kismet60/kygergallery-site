@@ -54,7 +54,7 @@
   <header class="site-header">
     <div class="header-bar">
       <div class="header-seals">
-        <img class="header-seal" src="images/seal.png" srcset="images/seal.png 300w, images/seal@2x.png 600w" sizes="(min-width: 861px) 64px, 54px" width="300" height="300" alt="KygerGallery gold seal of authenticity">
+        <img class="header-seal header-seal--kg" src="images/seal.png" srcset="images/seal.png 400w, images/seal@2x.png 800w" sizes="(min-width: 861px) 104px, 90px" width="400" height="399" alt="KygerGallery gold seal of authenticity">
         <img class="header-seal" src="images/recognition/arttour-15th-anniversary-seal.webp" width="600" height="600" alt="ArtTour International Magazine seal">
       </div>
       <input class="nav-toggle" type="checkbox" id="nav-toggle">
@@ -217,5 +217,10 @@
   <script src="js/photos.js"></script>
   <script src="js/site-config.js"></script>
   <script src="js/main.js"></script>
+  <audio id="site-music" src="audio/ambient-loop.mp3" loop preload="none"></audio>
+  <button type="button" class="music-toggle" id="music-toggle" aria-pressed="false" aria-label="Play music">
+    <span class="music-icon" aria-hidden="true">&#9834;</span><span class="music-label">Play music</span>
+  </button>
+  <script src="js/music.js" defer></script>
 </body>
 </html>
