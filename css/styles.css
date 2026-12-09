@@ -1669,3 +1669,9 @@ textarea {
 .lightbox-close {
   position: fixed;
 }
+
+/* Home page only: the top-left logo text is removed; keep the menu button and nav on the right */
+.home .header-bar > .nav-button,
+.home .header-bar > .site-nav {
+  margin-left: auto;
+}
