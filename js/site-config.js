@@ -16,11 +16,13 @@ window.KYGER = {
      Leave YOUR_PHONE here and the phone line stays hidden. */
   contactPhone: "435-354-3184",
 
-  /* PayPal Standard Buy Now. Change business here only — every buy form reads this. */
+  /* PayPal Standard Buy Now. Change business here only — every buy form reads this.
+     deliveryNote is shown beside each buy form and sent as the PayPal Note the buyer sees at checkout. */
   paypal: {
     business: "alma@kygergallery.com",
     currency: "USD",
     shipping: "8.45",
+    deliveryNote: "Please allow 10 to 14 business days to receive your print. A tracking number will be emailed to you once it ships, so you can follow your print on its way to you.",
     sizes: [
       { id: "8x10", label: "8×10", amount: "50.00" },
       { id: "11x14", label: "11×14", amount: "68.00" },
