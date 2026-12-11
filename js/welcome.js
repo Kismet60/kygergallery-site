@@ -2,11 +2,17 @@
  * Gallery guest book. Shown once, on the first page a visitor opens.
  * The pages themselves stay in the HTML. This script only adds the overlay.
  * A signature is emailed to Alma through FormSubmit. See js/site-config.js.
- * The book stays open until the signature is sent. Tab keeps focus inside it.
+ * Once that request has gone out, the book thanks the visitor and closes.
+ * It does not wait for FormSubmit's reply. Tab keeps focus inside it.
  */
 (function () {
   var STORAGE_KEY = "kygergallery-guest-book";
+  var SENT_KEY = "kygergallery-guest-book-sent";
+  /* Long enough for an offline browser to reject the send, and far shorter
+     than FormSubmit's reply. A request still pending after this has gone out. */
+  var HANDOFF_MS = 1500;
   var DEFAULT_ENDPOINT = "https://formsubmit.co/ajax/alma@kygergallery.com";
+  var posted = {};
 
   function alreadySigned() {
     try {
@@ -21,6 +27,35 @@
       localStorage.setItem(STORAGE_KEY, "signed");
     } catch (error) {
       /* If storage is blocked, the guest can still enter this time. */
+    }
+  }
+
+  function signatureKey(name, place) {
+    return String(name).replace(/\s+/g, " ").trim().toLowerCase() + "\n" +
+      String(place).replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  function wasPosted(key) {
+    if (posted[key]) return true;
+    try {
+      var raw = sessionStorage.getItem(SENT_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) && list.indexOf(key) !== -1;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function markPosted(key) {
+    posted[key] = true;
+    try {
+      var raw = sessionStorage.getItem(SENT_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(list)) list = [];
+      if (list.indexOf(key) === -1) list.push(key);
+      sessionStorage.setItem(SENT_KEY, JSON.stringify(list));
+    } catch (error) {
+      /* The in-memory flag still blocks a second send on this page. */
     }
   }
 
@@ -198,13 +233,27 @@
       return;
     }
 
+    var signedName = nameInput.value;
+    var key = signatureKey(signedName, placeInput.value);
+    /* This name and place already left for Alma. Thank them again, do not email twice. */
+    if (wasPosted(key)) {
+      showThanks(signedName);
+      return;
+    }
+
+    /* The browser knows it is offline. Nothing has been sent, so they can retry. */
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      showError("The guest book could not be sent. Please try again.");
+      return;
+    }
+
     sending = true;
     submitButton.disabled = true;
     submitButton.textContent = "Signing…";
 
     var payload = {};
-    new FormData(form).forEach(function (value, key) {
-      payload[key] = value;
+    new FormData(form).forEach(function (value, field) {
+      payload[field] = value;
     });
 
     var options = {
@@ -215,24 +264,52 @@
       },
       body: JSON.stringify(payload),
     };
-    if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
-      options.signal = AbortSignal.timeout(20000);
+
+    var acknowledged = false;
+    function acknowledge() {
+      if (acknowledged) return;
+      acknowledged = true;
+      markPosted(key);
+      showThanks(signedName);
     }
 
-    fetch(endpoint(), options)
+    /* FormSubmit often answers 50 seconds or more after it has already
+       accepted the signature. Aborting that wait showed a false error,
+       and the next click emailed the same signature again. Thank the
+       visitor once the request has gone out. Show an error only when the
+       browser rejects the send before that, and never abort the request. */
+    var ackTimer = window.setTimeout(acknowledge, HANDOFF_MS);
+
+    var request;
+    try {
+      request = fetch(endpoint(), options);
+    } catch (error) {
+      window.clearTimeout(ackTimer);
+      acknowledged = true;
+      showError("The guest book could not be sent. Please try again.");
+      return;
+    }
+
+    request
       .then(function (response) {
+        if (acknowledged) return null;
         if (!response.ok) throw new Error("Guest book request failed");
         return response.json().catch(function () {
           return {};
         });
       })
       .then(function (data) {
+        if (acknowledged || data === null) return;
         if (data && (data.success === false || data.success === "false")) {
           throw new Error("Guest book was rejected");
         }
-        showThanks(nameInput.value);
+        window.clearTimeout(ackTimer);
+        acknowledge();
       })
       .catch(function () {
+        if (acknowledged) return;
+        window.clearTimeout(ackTimer);
+        acknowledged = true;
         showError("The guest book could not be sent. Please try again.");
       });
   });
