@@ -5,6 +5,10 @@ window.KYGER = {
   /* Live site address, with https and no slash at the end. */
   siteUrl: "https://kygergallery.com",
 
+  /* Guest book on a visitor's first page. FormSubmit emails each signature here.
+     Use the ajax address. Alma confirms the FormSubmit email once. */
+  welcomeEndpoint: "https://formsubmit.co/ajax/alma@kygergallery.com",
+
   /* Inbox shown wherever prints are offered, and used if the contact form cannot be sent. */
   contactEmail: "alma@kygergallery.com",
 
