@@ -702,7 +702,7 @@ window.PHOTOS = [
   {
     file: "031.jpg",
     gallery: "picks",
-    page: "winter",
+    page: "landscapes",
     number: 31,
     title: "",
     year: "",
@@ -1862,7 +1862,7 @@ window.PHOTOS = [
   {
     file: "150.jpg",
     gallery: "picks",
-    page: "winter",
+    page: "landscapes",
     number: 150,
     title: "",
     year: "",
@@ -1972,7 +1972,7 @@ window.PHOTOS = [
   {
     file: "161.jpg",
     gallery: "picks",
-    page: "winter",
+    page: "landscapes",
     number: 161,
     title: "",
     year: "",
