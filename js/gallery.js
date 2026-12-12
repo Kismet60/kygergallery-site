@@ -77,10 +77,13 @@
     html += hiddenInput("item_number", window.KygerPhotos.itemNumber(photo));
     html += hiddenInput("on0", "Size");
     var deliveryNote = String((cfg.deliveryNote || "Please allow 10 to 14 business days to receive your print. A tracking number will be emailed to you once it ships, so you can follow your print on its way to you.")).trim();
+    var payeeNote = cfg.payeeNote == null ? "Payments go to Alma Adams through PayPal." : String(cfg.payeeNote).trim();
     /* Text option, not a hidden field: PayPal allows 200 characters in a text option and would split a hidden value on the comma. */
     html += hiddenInput("on1", "Note");
     html += '<input class="buy-delivery-field" type="text" name="os1" maxlength="200" readonly tabindex="-1" aria-hidden="true" autocomplete="off" value="' + escapeHtml(deliveryNote) + '">';
-    html += '<p class="buy-delivery">' + escapeHtml(deliveryNote) + "</p>";
+    html += '<div class="buy-delivery"><p>' + escapeHtml(deliveryNote) + "</p>";
+    if (payeeNote) html += '<p class="buy-payee">' + escapeHtml(payeeNote) + "</p>";
+    html += "</div>";
     html += '<label class="buy-size">Size <select name="os0">';
     offered.forEach(function (size) {
       var amount = discountApplied ? discountedAmount(size.amount) : String(size.amount);
