@@ -1485,6 +1485,17 @@ textarea {
   font-size: 0.88rem;
 }
 
+.buy-paypal-me {
+  margin-top: 0.4rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.buy-paypal-me a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 .buy-delivery-field {
   position: absolute;
   width: 1px;

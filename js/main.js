@@ -154,6 +154,21 @@
       link.href = phoneLink.href;
       line.hidden = false;
     });
+    var meUrl = window.KYGER.paypal && window.KYGER.paypal.meUrl ? String(window.KYGER.paypal.meUrl).trim() : "";
+    if (meUrl.indexOf("https://") !== 0 && meUrl.indexOf("http://") !== 0) meUrl = "";
+    if (meUrl) {
+      var meLabel = meUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
+      Array.prototype.forEach.call(document.querySelectorAll(".footer-contact"), function (block) {
+        if (block.querySelector(".footer-paypal")) return;
+        var paypalLink = document.createElement("a");
+        paypalLink.className = "footer-paypal";
+        paypalLink.href = meUrl;
+        paypalLink.target = "_blank";
+        paypalLink.rel = "noopener noreferrer";
+        paypalLink.textContent = meLabel;
+        block.appendChild(paypalLink);
+      });
+    }
   }
 
   var form = document.getElementById("contact-form");

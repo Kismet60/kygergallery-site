@@ -18,13 +18,15 @@ window.KYGER = {
 
   /* PayPal Standard Buy Now. Change business here only — every buy form reads this.
      deliveryNote is shown beside each buy form and sent as the PayPal Note the buyer sees at checkout.
-     payeeNote is the short line under that note. It is not sent to PayPal. */
+     payeeNote is the short line under that note. It is not sent to PayPal.
+     meUrl is Alma's direct PayPal link, shown under that line and in the footer. */
   paypal: {
     business: "alma@kygergallery.com",
     currency: "USD",
     shipping: "8.45",
     deliveryNote: "Please allow 10 to 14 business days to receive your print. A tracking number will be emailed to you once it ships, so you can follow your print on its way to you.",
     payeeNote: "Payments go to Alma Adams through PayPal.",
+    meUrl: "https://paypal.me/AlmaASales",
     sizes: [
       { id: "8x10", label: "8×10", amount: "50.00" },
       { id: "11x14", label: "11×14", amount: "68.00" },
