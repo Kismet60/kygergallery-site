@@ -9,6 +9,9 @@ window.KYGER = {
      Use the ajax address. Alma confirms the FormSubmit email once. */
   welcomeEndpoint: "https://formsubmit.co/ajax/alma@kygergallery.com",
 
+  /* Contact page form. FormSubmit emails each inquiry here, the same way as the Guest Book. */
+  contactEndpoint: "https://formsubmit.co/ajax/alma@kygergallery.com",
+
   /* Inbox shown wherever prints are offered, and used if the contact form cannot be sent. */
   contactEmail: "alma@kygergallery.com",
 
