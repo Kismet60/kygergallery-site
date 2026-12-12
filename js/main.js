@@ -203,29 +203,120 @@
       "&body=" + encodeURIComponent(lines.join("\n"));
   }
 
+  var CONTACT_SUBJECT = "New message from KygerGallery website";
+  var DEFAULT_CONTACT_ENDPOINT = "https://formsubmit.co/ajax/alma@kygergallery.com";
+  /* Long enough for an offline browser to reject the send, and far shorter
+     than FormSubmit's reply (often 50 seconds or more). A request still
+     pending after this has gone out. Same approach as the Guest Book. */
+  var HANDOFF_MS = 1500;
+  var sending = false;
+
+  function contactEndpoint() {
+    var configured = config.contactEndpoint;
+    if (configured && String(configured).indexOf("http") === 0) return String(configured).trim();
+    return DEFAULT_CONTACT_ENDPOINT;
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (sending) return;
     if (!form.reportValidity()) {
       return;
     }
     if (error) error.hidden = true;
     var submit = form.querySelector("[type='submit']");
-    if (submit) submit.disabled = true;
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(new FormData(form)).toString(),
-    }).then(function (response) {
-      if (!response.ok) throw new Error("Form request failed");
+
+    function showSent() {
       form.hidden = true;
       if (success) success.hidden = false;
-    }).catch(function () {
+    }
+
+    /* A filled honeypot is a bot. Do not email it. */
+    var honey = form.querySelector("[name='_honey']");
+    if (honey && honey.value) {
+      showSent();
+      return;
+    }
+
+    /* The browser knows it is offline. Nothing has been sent, so they can retry. */
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      if (error) {
+        error.hidden = false;
+        error.textContent = "The form could not be sent. You can email " + email + " instead.";
+      }
+      window.location.href = mailtoUrl();
+      return;
+    }
+
+    sending = true;
+    if (submit) submit.disabled = true;
+
+    var payload = {};
+    new FormData(form).forEach(function (value, field) {
+      payload[field] = value;
+    });
+    payload._subject = CONTACT_SUBJECT;
+    payload._replyto = String(payload.email || "");
+    payload._template = "table";
+    payload._captcha = "false";
+    if (!("_honey" in payload)) payload._honey = "";
+
+    var acknowledged = false;
+    var ackTimer = null;
+    function acknowledge() {
+      if (acknowledged) return;
+      acknowledged = true;
+      showSent();
+    }
+    function fail() {
+      if (acknowledged) return;
+      acknowledged = true;
+      if (ackTimer) window.clearTimeout(ackTimer);
+      sending = false;
       if (submit) submit.disabled = false;
       if (error) {
         error.hidden = false;
         error.textContent = "The form could not be sent. You can email " + email + " instead.";
       }
       window.location.href = mailtoUrl();
-    });
+    }
+
+    /* FormSubmit often answers long after it has already accepted the message.
+       Thank the visitor once the request has gone out. Show the error only
+       when the send is rejected before that, and never abort the request. */
+    ackTimer = window.setTimeout(acknowledge, HANDOFF_MS);
+
+    var request;
+    try {
+      request = fetch(contactEndpoint(), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+    } catch (err) {
+      fail();
+      return;
+    }
+
+    request
+      .then(function (response) {
+        if (acknowledged) return null;
+        if (!response.ok) throw new Error("Form request failed");
+        return response.json().catch(function () {
+          return {};
+        });
+      })
+      .then(function (data) {
+        if (acknowledged || data === null) return;
+        if (data && (data.success === false || data.success === "false")) {
+          throw new Error("Form was rejected");
+        }
+        window.clearTimeout(ackTimer);
+        acknowledge();
+      })
+      .catch(fail);
   });
 })();
