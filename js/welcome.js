@@ -287,11 +287,11 @@
     function showOffer() {
       if (closed || showingOffer) return;
       showingOffer = true;
-      dialog.innerHTML = '<div class="guest-book-sheet" style="background:#142c49;color:white;text-align:center;padding:32px 24px;max-width:540px;margin:auto;border:1px solid #d5bb80;box-sizing:border-box">' +
-        '<p style="color:#e6cc91">WELCOME TO KYGERGALLERY</p>' +
-        '<h2 id="kyger-offer-title" style="color:#e6cc91;font-size:2rem">20% OFF Photographic Prints</h2>' +
-        '<p id="kyger-offer-description">Enjoy a special offer on your favorite prints. Use code <strong>KYGER26</strong> before paying with PayPal. Shipping excluded.</p>' +
-        '<button type="button" class="btn btn-ink" style="background:#d5bb80;color:#142c49">Enter KygerGallery</button></div>';
+      dialog.innerHTML = '<div class="guest-book-sheet" style="background:#10243d;color:#fff;text-align:center;padding:clamp(24px,5vw,48px);width:min(92vw,540px);margin:auto;border:1px solid #d5bb80;border-radius:8px;box-sizing:border-box;box-shadow:0 18px 60px rgba(0,0,0,.35);font-family:system-ui,sans-serif">' +
+        '<p style="color:#e6cc91;font-size:12px;letter-spacing:.22em;margin:0 0 12px">WELCOME TO KYGERGALLERY</p>' +
+        '<h2 id="kyger-offer-title" style="color:#fff;font-size:clamp(2.5rem,8vw,4rem);line-height:1.05;letter-spacing:-.04em;margin:0 0 12px">20% OFF</h2>' +
+        '<p id="kyger-offer-description"><span style="display:block;font-size:1.1rem;color:#fff">Fine art photographic prints</span><span style="display:block;margin:22px 0 6px;color:#e6cc91;font-size:11px;letter-spacing:.18em">YOUR PROMOTIONAL CODE</span><strong style="display:inline-block;border:1px solid #d5bb80;padding:10px 24px;font-size:1.6rem;letter-spacing:.12em;color:#fff">KYGER26</strong><span style="display:block;font-size:12px;margin:12px 0 20px;color:#e5e9ef">Apply before paying with PayPal. Shipping excluded.</span></p>' +
+        '<button type="button" class="btn btn-ink" style="background:#e6cc91;color:#10243d;font-weight:700;letter-spacing:.06em;padding:14px 24px;border-radius:4px">Enter KygerGallery</button></div>';
       dialog.setAttribute("aria-labelledby", "kyger-offer-title");
       dialog.setAttribute("aria-describedby", "kyger-offer-description");
       var enter = dialog.querySelector("button");
