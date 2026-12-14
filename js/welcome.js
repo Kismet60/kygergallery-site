@@ -209,8 +209,8 @@
                 '<input id="guest-book-place" name="City &amp; State" type="text" placeholder="City, State" autocapitalize="words" spellcheck="false" enterkeyhint="done" maxlength="80" required>' +
               "</div>" +
               '<p class="guest-book-error" id="guest-book-error" role="alert" hidden></p>' +
-              '<button class="btn btn-ink" type="submit">Sign &amp; Enter</button>' +
-              '<button class="guest-book-skip" type="button">Skip for now – enter the gallery</button>' +
+              '<button class="btn btn-ink" type="submit">Sign Guest Book</button>' +
+              '<button class="guest-book-skip" type="button">Skip for now – continue</button>' +
             "</form>" +
             '<div class="guest-book-thanks" id="guest-book-thanks" hidden tabindex="-1">' +
               '<p class="guest-book-signature" id="guest-book-signature"></p>' +
@@ -283,9 +283,25 @@
       }, reduceMotion ? 0 : 500);
     }
 
+    var showingOffer = false;
+    function showOffer() {
+      if (closed || showingOffer) return;
+      showingOffer = true;
+      dialog.innerHTML = '<div class="guest-book-sheet" style="background:#142c49;color:white;text-align:center;padding:32px 24px;max-width:540px;margin:auto;border:1px solid #d5bb80;box-sizing:border-box">' +
+        '<p style="color:#e6cc91">WELCOME TO KYGERGALLERY</p>' +
+        '<h2 id="kyger-offer-title" style="color:#e6cc91;font-size:2rem">20% OFF Photographic Prints</h2>' +
+        '<p id="kyger-offer-description">Enjoy a special offer on your favorite prints. Use code <strong>KYGER26</strong> before paying with PayPal. Shipping excluded.</p>' +
+        '<button type="button" class="btn btn-ink" style="background:#d5bb80;color:#142c49">Enter KygerGallery</button></div>';
+      dialog.setAttribute("aria-labelledby", "kyger-offer-title");
+      dialog.setAttribute("aria-describedby", "kyger-offer-description");
+      var enter = dialog.querySelector("button");
+      enter.addEventListener("click", closeBook);
+      enter.focus();
+    }
     function skipBook() {
+      if (showingOffer) { closeBook(); return; }
       rememberSkip();
-      closeBook();
+      showOffer();
     }
 
     function onEscape(event) {
@@ -330,7 +346,7 @@
     function showError(message) {
       sending = false;
       submitButton.disabled = false;
-      submitButton.textContent = "Sign & Enter";
+      submitButton.textContent = "Sign Guest Book";
       error.hidden = false;
       error.textContent = message;
     }
@@ -347,7 +363,7 @@
         thanks.classList.add("is-in");
         thanks.focus();
       });
-      window.setTimeout(closeBook, reduceMotion ? 1400 : 1700);
+      window.setTimeout(showOffer, reduceMotion ? 1400 : 1700);
     }
 
     form.addEventListener("submit", function (event) {
