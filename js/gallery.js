@@ -17,15 +17,9 @@
     return '<input type="hidden" name="' + escapeHtml(name) + '" value="' + escapeHtml(value) + '">';
   }
 
-  /* Friends & family discount. Only a SHA-256 hash of the normalized code is stored here. */
-  var DISCOUNT_HASH = "fef68250693b582c963cb055c8f656c40fdb4a67b9a649dc7d0145ecf866db7c";
-  function sha256Hex(text) {
-    if (!window.crypto || !window.crypto.subtle || !window.TextEncoder) return Promise.resolve("");
-    return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
-      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
-    }, function () { return ""; });
-  }
-  var DISCOUNT_RATE = 0.25;
+  /* Public KygerGallery promotional code. */
+  var DISCOUNT_CODE = "KYGER26";
+  var DISCOUNT_RATE = 0.20;
   var discountApplied = false;
   var discountValue = "";
   var discountMessage = "";
@@ -234,7 +228,7 @@
       var applyDiscount = function () {
         return checkDiscount();
       };
-      var checkDiscount = async function () {
+      var checkDiscount = function () {
         var input = buyEl.querySelector(".discount-input");
         if (!input) return;
         discountValue = input.value;
@@ -243,9 +237,9 @@
           discountApplied = false;
           discountMessage = "Please enter a discount code.";
           discountMessageKind = "invalid";
-        } else if ((await sha256Hex(code)) === DISCOUNT_HASH) {
+        } else if (code === DISCOUNT_CODE) {
           discountApplied = true;
-          discountMessage = "Friends & Family 25% off applied";
+          discountMessage = "KYGER26 — 20% off applied";
           discountMessageKind = "applied";
         } else {
           discountApplied = false;
