@@ -2366,3 +2366,70 @@ body.guest-book-open {
     opacity: 1;
   }
 }
+
+/* Dec 21, 2026: "Top 60 Masters with Art Tour International" beside the KygerGallery seal in the header
+   and beside "Alma Kyger Adams" in the hero banner. Modest, readable size. */
+.header-award {
+  margin: 0 0 0 0.35rem;
+  max-width: 11rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.9rem, 0.6vw + 0.75rem, 1.15rem);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--navy-gold, #d4bc82);
+}
+
+.hero--banner .hero-name .hero-award {
+  display: inline-block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1rem, 0.9vw + 0.7rem, 1.45rem);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--navy-gold, #d4bc82);
+  vertical-align: baseline;
+}
+
+.hero--banner .hero-name .hero-award-sep {
+  margin: 0 0.35em 0 0.2em;
+  color: var(--navy-gold-soft, #c9b27c);
+}
+
+/* International Recognition section without the ArtTour seal: text uses the full width */
+.press:not(:has(.recognition-seal)) {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 861px) {
+  .header-award {
+    margin-left: 0.6rem;
+    max-width: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero--banner .hero-name .hero-award {
+    display: block;
+    margin-top: 0.35rem;
+  }
+
+  .hero--banner .hero-name .hero-award-sep {
+    display: none;
+  }
+}
+
+/* Dec 21, 2026: "Top 60 Masters" under "Contemporary Art" in the hero banner */
+.hero--banner .hero-award-line {
+  margin: 0.6rem 0 0;
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(0.95rem, 0.7vw + 0.75rem, 1.2rem);
+  line-height: 1.3;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--navy-gold, #d4bc82);
+}
